@@ -230,7 +230,7 @@ namespace T76::Core::Safety {
      * @param line Line number where fault occurred
      * @param function Function name where fault occurred
      */
-    void reportFault(FaultType type, 
+    [[noreturn]] void reportFault(FaultType type, 
                     const char* description,
                     const char* file,
                     uint32_t line,

@@ -80,7 +80,7 @@ namespace T76::Core::Safety {
      * and performs an immediate watchdog reset. The system returns to a safe
      * state on reboot. Never returns.
      */
-    static inline void handleFault() {
+    [[noreturn]] static inline void handleFault() {
         // Mark system as being in fault state
         if (gSharedFaultSystem && gSafetyCriticalSection.spin_lock) {
             critical_section_enter_blocking(&gSafetyCriticalSection);
@@ -230,7 +230,7 @@ namespace T76::Core::Safety {
      * @note Thread-safe through critical section protection in populateFaultInfo
      * @note Falls back to immediate watchdog reset if shared memory unavailable
      */
-    void reportFault(FaultType type, 
+    [[noreturn]] void reportFault(FaultType type, 
                      const char* description,
                      const char* file,
                      uint32_t line,
